@@ -32,6 +32,15 @@ val l : bool = false;
 
 Numbers without the decimal dot are integers and cannot be mixed with real numbers.
 
+### Casting values
+
+Conversion between `int` and `real` needs to be explicit.
+
+```
+val x : int = 1 + int(1.7);
+val y : real = 1.0 + real(1);
+```
+
 ## Operators
 
 Operators require that both arguments are the same type.
@@ -136,11 +145,15 @@ a,b,c = 0,1,2;
 ```
 
 If you want to ignore a value you have to assign it to `_`.
-
 ```
 val x,_ = foo(); // 'foo' returns a tuple
+```
+
+IMPORTANT: calling a function that does not returns a value needs to be assigned to `_` as follows.
+```
 _ = bar();
 ```
+
 
 ### If-statements
 
@@ -206,7 +219,89 @@ fun test() {
 
 You can notice that it is not necessary to declare the memory variable `x` in the function `reset`.
 
+### External functions
 
+Functions declared as external, during code generation all calls are replaced to the given function. The types for the function need to be explicitly defined.
 
+```
+external foo(x:int) : int "actual_foo";
+```
+In the example above, a call like `foo(0)` becomes `actual_foo(0)`.
 
+## Builtin functions
 
+## Array access
+
+Reading and writing an array is done through the functions `get` and `set`.
+
+```
+val x = get(array, index);
+val _ = get(array, index, value);
+
+```
+
+The size of arrays can be obtained with the function `size`.
+
+```
+val x = size(array);
+```
+
+### Mathematical functions
+
+The following mathematical operations are available for `real` numbers.
+
+```
+- abs   : absolute
+- exp   : exponential
+- sin   : sine
+- cos   : cosine
+- floor : floor
+- tanh  : hyperbolic tangent
+- tan   : tangent
+- sqrt  : square root
+```
+
+### Constants
+The following constants are provided as functions.
+```
+- eps() : returns the minimal value that can be represented with fixed-point numbers.
+```
+
+## Attributes
+
+Attributes can be attached to functions to define specific behaviours e.g. custom initialisation or creation of tables.
+
+### Custom initialisation
+
+By default all `mem` variables are initialised to zero.  In some cases is necessary to initialise the variables to a different value. In order to do that, you can attach the attribute `@[init]` to a function.
+
+```
+fun counter() {
+   mem count = count + 1;
+   return count;
+}
+and start() @[init] {
+   count = 10;  // the first value of count will be 10
+}
+```
+
+### Creation of tables
+
+When a function is expensive to compute or when you want to create wave tables you can use the `@[table()]` attribute.
+
+```
+fun expensive(x) @[table(size=128, min=0.0, max=1.0)] {
+   return exp(x * x) * tanh(x) / x;
+}
+```
+To use the `@[table()]` attribute you need to provide the size of the table and the range of the input. The function will be replaced by a new function performing second order interpolations among a number of segments equal to the size of the table.
+
+For example, to create a wave table for the normalised sine function (range 0-1 instead of 0 to 2Pi) we can do it as follows:
+
+```
+fun sine_wave(x) @[table(size=128, min=0.0, max=1.0)] {
+   return sine(2.0 * 3.1415 * x);
+}
+```
+
+Tables can only be created for function taking as input one `real` argument and returning one `real` value.
