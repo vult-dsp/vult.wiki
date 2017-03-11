@@ -1,1 +1,1 @@
-Welcome to the vult wiki!
+[Language Reference](https://github.com/modlfo/vult/wiki/Language-Reference)
