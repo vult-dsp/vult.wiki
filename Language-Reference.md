@@ -261,6 +261,12 @@ The following mathematical operations are available for `real` numbers.
 - sqrt  : square root
 ```
 
+### Random numbers
+```
+- random : real type random number between 0.0 to 1.0
+- irandom : integer type random number between 0 to 2^32 (use as irandom() % N to define a range between 0 to N)
+```
+
 ### Constants
 The following constants are provided as functions.
 ```
