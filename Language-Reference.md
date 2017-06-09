@@ -297,7 +297,7 @@ When a function is expensive to compute or when you want to create wave tables y
 
 ```
 fun expensive(x) @[table(size=128, min=0.0, max=1.0)] {
-   return exp(x * x) * tanh(x) / x;
+   return exp(x * x) * tanh(x) / (x * x + 1);
 }
 ```
 To use the `@[table()]` attribute you need to provide the size of the table and the range of the input. The function will be replaced by a new function performing second order interpolations among a number of segments equal to the size of the table.
