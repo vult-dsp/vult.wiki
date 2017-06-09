@@ -236,7 +236,7 @@ Reading and writing an array is done through the functions `get` and `set`.
 
 ```
 val x = get(array, index);
-val _ = get(array, index, value);
+val _ = set(array, index, value);
 
 ```
 
