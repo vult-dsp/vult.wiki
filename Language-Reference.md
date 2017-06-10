@@ -212,12 +212,39 @@ and reset() {
 }
 
 fun test() {
-   val x = c:counter();
-   _ = c:reset();
+   val a = c:counter(); // a = 1
+   val b = c:counter(); // b = 2
+   _ = c:reset();       // counter goes back to zero
+   val d = c:counter(); // d = 1
+
 }
 ```
 
-You can notice that it is not necessary to declare the memory variable `x` in the function `reset`.
+You can notice that it is not necessary to declare the memory variable `x` in the function `reset`. In fact, `mem` variables can be declared anywhere in the function, for example:
+
+```
+fun foo(){
+   mem x : int;
+   mem y : real;
+   mem z : array(real,3);
+}
+and bar() {
+}
+```
+
+The code above is equivalent to the next:
+
+```
+fun foo(){
+   mem x : int;
+}
+and bar() {
+   mem y : real;
+   mem z : array(real,3);
+}
+```
+
+The memory variables `x`, `y` and `z` exists in the context of `foo()` and `bar()`.
 
 ### External functions
 
@@ -272,6 +299,20 @@ The following constants are provided as functions.
 ```
 - eps() : returns the minimal value that can be represented with fixed-point numbers.
 ```
+
+## Initial values
+
+All variables (if the type can be inferred) are initialized to a default value (zero in the case of numeric values). If the variable is an array, every value will be initialized to it's default value. For example:
+
+```
+val a : int;           // No initial value given, therefore a = 0
+val b : real;          // b = 0.0
+val c : array(int,3);  // c = [0, 0, 0]
+val d : array(real,3); // d = [0.0, 0.0, 0.0]
+val e;                 // If the type is not inferred, it will produce an error
+```
+
+The same applies for `mem` variables. I you want to initialize `mem` variables to a different value than the default you can use the `@[init]` attribute to define an initialization function (see section Custom initialization).
 
 ## Attributes
 
