@@ -12,3 +12,6 @@
 
 * [Eurorack Drum Synthesizer](https://youtu.be/8ULGrG8E2pg)
 * [Jam with Vult synthesizers](https://youtu.be/Q_qmTbsk5TA)
+* [PdParty+Vult](https://youtu.be/jBCGPiud38k)
+* [Eurorack ADSR](https://youtu.be/VdCt2qUE8cg)
+* [Vult+Beatstep Pro](https://youtu.be/4OYxC7ku17I)
