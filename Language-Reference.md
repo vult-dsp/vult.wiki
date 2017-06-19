@@ -352,3 +352,43 @@ fun sine_wave(x) @[table(size=128, min=0.0, max=1.0)] {
 ```
 
 Tables can only be created for function taking as input one `real` argument and returning one `real` value.
+
+### Embedding WAV files
+
+It's possible to take a WAV file and import it as a Vult array. This is useful when you want to embed wave tables or impulse response files. 
+
+To embed a file named `wave.wav` you need to add the attribute `@[wave()]` to an external function as follows: 
+
+```
+external mywave(channel:int, index:int) : real @[wave(channels=1, file="wave.wav")];
+```
+
+The function takes as arguments the channel and the sample number. In the `@[wave()]` attribute you need to provide the number of `channels` of the file (as an integer number) and provide as a string the `file` name. The file will be searched in the implicit location (the directory of the current file) and among the extra include directories provided. The supported format is PCM 16 or 24 bits.
+
+To use the embedded data you can call external function the function as follows:
+
+```
+fun fun() {
+   val channel = 0; // first channel
+   val sample = 0;  // first sample
+   return mywave(channel, sample);
+}
+```
+
+The access to the data is circular, if you try to access a sample outside the range the mod operation is used to fix it.
+
+Additionally, a function with the name `<name>_samples()` is declared that gives you the size of the array. For example, if you want to play the file in a loop:
+
+```
+external mywave(channel:int, index:int) : real @[wave(channels=1, file="wave.wav")];
+
+fun index() {
+   mem i = (i + 1) % mywave_samples(); // mywave_samples() is generated when embedding the wave file
+   return i;
+}
+
+fun play() {
+   return mywave(0, index());
+}
+```
+  
