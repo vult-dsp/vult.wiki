@@ -255,6 +255,20 @@ external foo(x:int) : int "actual_foo";
 ```
 In the example above, a call like `foo(0)` becomes `actual_foo(0)`.
 
+### Loops
+
+There is a single kind of loop: `while`. A `while` loop can be used to get a `for` loop. For example:
+```
+fun foo() {
+   val i = 0;
+   val acc = 0;
+   while(i < 10) {
+      acc = acc + i;
+      i = i + 1;
+   }
+}
+```
+
 ## Builtin functions
 
 ## Array access
@@ -292,6 +306,11 @@ The following mathematical operations are available for `real` numbers.
 ```
 - random : real type random number between 0.0 to 1.0
 - irandom : integer type random number between 0 to 2^32 (use as irandom() % N to define a range between 0 to N)
+```
+
+### Debug functions
+```
+- log : prints a value finishing with a new line (int, real, bool or string). 
 ```
 
 ### Constants
