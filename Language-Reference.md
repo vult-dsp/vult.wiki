@@ -1,4 +1,4 @@
-## Comments
+# Comments
 
 ```
 // Line Comment
@@ -9,7 +9,7 @@
 
 ```
 
-## Literals and builtin types
+# Literals and builtin types
 
 ```
 // Unit (or empty value)
@@ -32,7 +32,7 @@ val l : bool = false;
 
 Numbers without the decimal dot are integers and cannot be mixed with real numbers.
 
-### Casting values
+## Casting values
 
 Conversion between `int` and `real` needs to be explicit.
 
@@ -41,11 +41,11 @@ val x : int = 1 + int(1.7);
 val y : real = 1.0 + real(1);
 ```
 
-## Operators
+# Operators
 
 Operators require that both arguments are the same type.
 
-### Arithmetic (for `int` and `real` types)
+## Arithmetic (for `int` and `real` types)
 ```
 - Addition       : '+'
 - Subtraction    : '-'
@@ -59,7 +59,7 @@ val x = 1 + 2;
 val z = -1.0; // Unary minus
 val y = 3.8 * 56.0;
 ```
-### Logic operators (for `bool` type)
+## Logic operators (for `bool` type)
 ```
 - And : '&&'
 - Or  : '||'
@@ -69,7 +69,7 @@ e.g.
 
 val l = not(1.0 > 3.0) || false;
 ```
-### Relational operators (for `int` and `real` types)
+## Relational operators (for `int` and `real` types)
 ```
 - Equal            : '=='
 - Unequal          : '<>'
@@ -80,22 +80,22 @@ val l = not(1.0 > 3.0) || false;
 
 ```
 
-## Expressions
+# Expressions
 
-### If-expressions
+## If-expressions
 If expressions require an `else` branch.
 ```
 val x = if y > 0.0 then 3.0 else 4.0; 
 ```
 
-### Tuples
+## Tuples
 ```
 val x,y,z = 1,2,3;
 val (x,y,z) : (int,int,int) = 1,2,3;
 val point : (real,real,real) = 0.0, 1.0, 2.0;
 ```
 
-### Arrays
+## Arrays
 Array types are in the form `array(type,size)` e.g. `array(int,3)` it's an array of 3 integers.
 ```
 val x = [1,2,4];
@@ -103,7 +103,7 @@ val y : array(real,3) = [1.0, 2.0, 4.0];
 
 ```
 
-### Function calls
+## Function calls
 
 Function calls are special in Vult since they create implicit context. These context can be anonymous or named.
 ```
@@ -112,16 +112,16 @@ val y = bob:foo(); // context with name 'bob'
 val z = bob:foo(); // this call is performed in the context 'bob' 
 ```
 
-## Statements
+# Statements
 
-### Variable declarations
+## Variable declarations
 When declaring a variable you can either provide a type or let the type inference decide on the type.
 ```
 val x = 0;          // The type is inferred to be 'int'
 val y : real = 1.0; // The type is specified to be 'real'
 ```
 
-### Memory variables
+## Memory variables
 The value of variable declarations is lost when the function returns. On the contrary, the value of memory variables in stored in the function context.
 ```
 // mem variables can reference themselves and they are always initialized to zero
@@ -131,7 +131,7 @@ mem x = x + 1;
 mem y : real = 0.0;
 ```
 
-### Assignments
+## Assignments
 Once a variable is declared you can change it's value with `=`. The type of a variable cannot be changed.
 
 ```
@@ -155,7 +155,7 @@ _ = bar();
 ```
 
 
-### If-statements
+## If-statements
 
 If-statements may not have `else` branch and if the body is a single statement curly braces are not required.
 ```
@@ -174,7 +174,21 @@ else {
 
 ```
 
-### Function declarations and Return
+## Loops
+
+There is a single kind of loop: `while`. A `while` loop can be used to get a `for` loop. For example:
+```
+fun foo() {
+   val i = 0;
+   val acc = 0;
+   while(i < 10) {
+      acc = acc + i;
+      i = i + 1;
+   }
+}
+```
+
+## Function declarations and Return
 
 Functions are defined with the keyword `fun` and return values with `return`.
 ```
@@ -198,7 +212,7 @@ fun foo() : unit {
 }
 ```
 
-### Functions sharing context
+## Functions sharing context
 
 When functions declare memory variables that need to be accessed from other functions they need to be linked with the word `and`. For example, when making a counter you may need a function to reset it.
 
@@ -246,7 +260,7 @@ and bar() {
 
 The memory variables `x`, `y` and `z` exists in the context of `foo()` and `bar()`.
 
-### External functions
+## External functions
 
 Functions declared as external, during code generation all calls are replaced to the given function. The types for the function need to be explicitly defined.
 
@@ -255,21 +269,22 @@ external foo(x:int) : int "actual_foo";
 ```
 In the example above, a call like `foo(0)` becomes `actual_foo(0)`.
 
-### Loops
+# Initial values
 
-There is a single kind of loop: `while`. A `while` loop can be used to get a `for` loop. For example:
+All variables (if the type can be inferred) are initialized to a default value (zero in the case of numeric values). If the variable is an array, every value will be initialized to it's default value. For example:
+
 ```
-fun foo() {
-   val i = 0;
-   val acc = 0;
-   while(i < 10) {
-      acc = acc + i;
-      i = i + 1;
-   }
-}
+val a : int;           // No initial value given, therefore a = 0
+val b : real;          // b = 0.0
+val c : array(int,3);  // c = [0, 0, 0]
+val d : array(real,3); // d = [0.0, 0.0, 0.0]
+val e;                 // If the type is not inferred, it will produce an error
 ```
 
-## Builtin functions
+The same applies for `mem` variables. I you want to initialize `mem` variables to a different value than the default you can use the `@[init]` tag to define an initialization function (see section Custom initialization).
+
+
+# Builtin functions
 
 ## Array access
 
@@ -287,7 +302,7 @@ The size of arrays can be obtained with the function `size`.
 val x = size(array);
 ```
 
-### Mathematical functions
+## Mathematical functions
 
 The following mathematical operations are available for `real` numbers.
 
@@ -302,42 +317,28 @@ The following mathematical operations are available for `real` numbers.
 - sqrt  : square root
 ```
 
-### Random numbers
+## Random numbers
 ```
 - random : real type random number between 0.0 to 1.0
 - irandom : integer type random number between 0 to 2^32 (use as irandom() % N to define a range between 0 to N)
 ```
 
-### Debug functions
+## Debug functions
 ```
 - log : prints a value finishing with a new line (int, real, bool or string). 
 ```
 
-### Constants
+## Constants
 The following constants are provided as functions.
 ```
 - eps() : returns the minimal value that can be represented with fixed-point numbers.
 ```
 
-## Initial values
-
-All variables (if the type can be inferred) are initialized to a default value (zero in the case of numeric values). If the variable is an array, every value will be initialized to it's default value. For example:
-
-```
-val a : int;           // No initial value given, therefore a = 0
-val b : real;          // b = 0.0
-val c : array(int,3);  // c = [0, 0, 0]
-val d : array(real,3); // d = [0.0, 0.0, 0.0]
-val e;                 // If the type is not inferred, it will produce an error
-```
-
-The same applies for `mem` variables. I you want to initialize `mem` variables to a different value than the default you can use the `@[init]` tag to define an initialization function (see section Custom initialization).
-
-## Tags
+# Tags
 
 Tags can be attached to functions to define specific behaviours e.g. custom initialisation or creation of tables.
 
-### Custom initialisation
+## Custom initialisation
 
 By default all `mem` variables are initialised to zero.  In some cases is necessary to initialise the variables to a different value. In order to do that, you can attach the tag `@[init]` to a function.
 
@@ -351,7 +352,7 @@ and start() @[init] {
 }
 ```
 
-### Creation of tables
+## Creation of tables
 
 When a function is expensive to compute or when you want to create wave tables you can use the `@[table()]` tag.
 
@@ -372,7 +373,7 @@ fun sine_wave(x) @[table(size=128, min=0.0, max=1.0)] {
 
 Tables can only be created for function taking as input one `real` argument and returning one `real` value.
 
-### Embedding WAV files
+## Embedding WAV files
 
 It's possible to take a WAV file and import it as a Vult array. This is useful when you want to embed wave tables or impulse response files. 
 
