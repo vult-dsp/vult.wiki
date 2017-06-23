@@ -331,15 +331,15 @@ val d : array(real,3); // d = [0.0, 0.0, 0.0]
 val e;                 // If the type is not inferred, it will produce an error
 ```
 
-The same applies for `mem` variables. I you want to initialize `mem` variables to a different value than the default you can use the `@[init]` attribute to define an initialization function (see section Custom initialization).
+The same applies for `mem` variables. I you want to initialize `mem` variables to a different value than the default you can use the `@[init]` tag to define an initialization function (see section Custom initialization).
 
-## Attributes
+## Tags
 
-Attributes can be attached to functions to define specific behaviours e.g. custom initialisation or creation of tables.
+Tags can be attached to functions to define specific behaviours e.g. custom initialisation or creation of tables.
 
 ### Custom initialisation
 
-By default all `mem` variables are initialised to zero.  In some cases is necessary to initialise the variables to a different value. In order to do that, you can attach the attribute `@[init]` to a function.
+By default all `mem` variables are initialised to zero.  In some cases is necessary to initialise the variables to a different value. In order to do that, you can attach the tag `@[init]` to a function.
 
 ```
 fun counter() {
@@ -353,14 +353,14 @@ and start() @[init] {
 
 ### Creation of tables
 
-When a function is expensive to compute or when you want to create wave tables you can use the `@[table()]` attribute.
+When a function is expensive to compute or when you want to create wave tables you can use the `@[table()]` tag.
 
 ```
 fun expensive(x) @[table(size=128, min=0.0, max=1.0)] {
    return exp(x * x) * tanh(x) / (x * x + 1);
 }
 ```
-To use the `@[table()]` attribute you need to provide the size of the table and the range of the input. The function will be replaced by a new function performing second order interpolations among a number of segments equal to the size of the table.
+To use the `@[table()]` tag you need to provide the size of the table and the range of the input. The function will be replaced by a new function performing second order interpolations among a number of segments equal to the size of the table.
 
 For example, to create a wave table for the normalised sine function (range 0-1 instead of 0 to 2Pi) we can do it as follows:
 
@@ -376,15 +376,15 @@ Tables can only be created for function taking as input one `real` argument and 
 
 It's possible to take a WAV file and import it as a Vult array. This is useful when you want to embed wave tables or impulse response files. 
 
-To embed a file named `wave.wav` you need to add the attribute `@[wave()]` to an external function as follows: 
+To embed a file named `wave.wav` you need to add the tag `@[wave()]` to an external function as follows: 
 
 ```
 external mywave(channel:int, index:int) : real @[wave(channels=1, file="wave.wav")];
 ```
 
-The function takes as arguments the channel and the sample number. In the `@[wave()]` attribute you need to provide the number of `channels` of the file (as an integer number) and provide as a string the `file` name. The file will be searched in the implicit location (the directory of the current file) and among the extra include directories provided. The supported format is PCM 16 or 24 bits.
+The function takes as arguments the channel and the sample number. In the `@[wave()]` tag you need to provide the number of `channels` of the file (as an integer number) and provide as a string the `file` name. The file will be searched in the implicit location (the directory of the current file) and among the extra include directories provided. The supported format is PCM 16 or 24 bits.
 
-To use the embedded data you can call external function the function as follows:
+To use the embedded data you can call the external function as follows:
 
 ```
 fun fun() {
