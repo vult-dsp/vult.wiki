@@ -100,7 +100,11 @@ Array types are in the form `array(type,size)` e.g. `array(int,3)` it's an array
 ```
 val x = [1,2,4];
 val y : array(real,3) = [1.0, 2.0, 4.0];
-
+```
+Arrays can also be declared with `[]`, but this will only define the size of the array. In order to infer the type the array has to be used.
+```
+val z[3]; // at this point we know that the array is of size 3
+z[0] = 1; // now we know that the types of the array are int
 ```
 
 ## Function calls
@@ -288,12 +292,11 @@ The same applies for `mem` variables. I you want to initialize `mem` variables t
 
 ## Array access
 
-Reading and writing an array is done through the functions `get` and `set`.
+Reading and writing an array can be done through the functions `get` and `set`.
 
 ```
-val x = get(array, index);
-val _ = set(array, index, value);
-
+val x = get(array, index); // similar to val x = array[index];
+val _ = set(array, index, value); // similar to array[index] = value;
 ```
 
 The size of arrays can be obtained with the function `size`.
