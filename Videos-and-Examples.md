@@ -1,3 +1,12 @@
+## Tutorials
+
+Programming plugins for VCV Rack:
+
+* Part 1: https://youtu.be/7Z7LHAnIIac
+* Part 2: https://youtu.be/oF-swv76odY
+* Part 3: https://youtu.be/DByEBGbMv20
+* Part 4: https://youtu.be/CuWStgMXZ7o
+
 
 ## Talks
 
