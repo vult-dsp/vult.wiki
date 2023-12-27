@@ -1,7 +1,7 @@
-[Language Reference](https://github.com/modlfo/vult/wiki/Language-Reference)
+[Language Reference](https://github.com/vult-dsp/vult/wiki/Language-Reference)
 
-[Command Line Options](https://github.com/modlfo/vult/wiki/Command-Line-Options)
+[Command Line Options](https://github.com/vult-dsp/vult/wiki/Command-Line-Options)
 
-[Tutorials](https://github.com/modlfo/vult/wiki/Tutorials)
+[Tutorials](https://github.com/vult-dsp/vult/wiki/Tutorials)
 
-[Videos and Examples](https://github.com/modlfo/vult/wiki/Videos-and-Examples)
+[Videos and Examples](https://github.com/vult-dsp/vult/wiki/Videos-and-Examples)
